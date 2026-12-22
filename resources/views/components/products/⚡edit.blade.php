@@ -57,13 +57,15 @@ new class extends Component
 
         {{-- Nombre --}}
         <div class="mb-4">
-            <label>Nombre</label>
 
-            <input
-                type="text"
+            <flux:input
+                name="nombre"
+                :label="__('Nombre')"
                 wire:model="nombre"
-                class="border p-2 w-full"
-            >
+                type="text"
+                required
+                autofocus
+            />
 
             @error('nombre')
                 <span class="text-red-500">{{ $message }}</span>
@@ -72,12 +74,13 @@ new class extends Component
 
         {{-- Descripción --}}
         <div class="mb-4">
-            <label>Descripción</label>
 
-            <textarea
+            <flux:textarea
                 wire:model="descripcion"
-                class="border p-2 w-full"
-            ></textarea>
+                label="Descripción"
+                placeholder="Ingrese la descripción..."
+                rows="4"
+            />
 
             @error('descripcion')
                 <span class="text-red-500">{{ $message }}</span>
@@ -86,14 +89,15 @@ new class extends Component
 
         {{-- Precio --}}
         <div class="mb-4">
-            <label>Precio</label>
-
-            <input
+            <flux:input
+                name="precio"
+                :label="__('Precio')"
+                wire:model="precio"
                 type="number"
                 step="0.01"
-                wire:model="precio"
-                class="border p-2 w-full"
-            >
+                required
+                autofocus
+            />
 
             @error('precio')
                 <span class="text-red-500">{{ $message }}</span>
@@ -102,13 +106,10 @@ new class extends Component
 
         {{-- Activo --}}
         <div class="mb-4">
-            <label>
-                <input
-                    type="checkbox"
-                    wire:model="activo"
-                >
-                Activo
-            </label>
+            <flux:checkbox
+                wire:model="activo"
+                label="Activo"
+            />
 
             @error('activo')
                 <span class="text-red-500">{{ $message }}</span>
@@ -116,10 +117,12 @@ new class extends Component
         </div>
 
         {{-- Botones --}}
-        <button
+
+        <flux:button
             type="submit"
+            variant="primary"
             wire:loading.attr="disabled"
-            class="bg-blue-600 text-white px-4 py-2 rounded"
+            wire:target="actualizar"
         >
             <span wire:loading.remove wire:target="actualizar">
                 Actualizar
@@ -128,15 +131,15 @@ new class extends Component
             <span wire:loading wire:target="actualizar">
                 Actualizando...
             </span>
-        </button>
+        </flux:button>
 
-        <a
+        <flux:button
             href="{{ route('products.index') }}"
             wire:navigate
-            class="bg-gray-500 text-white px-4 py-2 rounded"
+            variant="danger"
         >
             Cancelar
-        </a>
+        </flux:button>
 
     </form>
 

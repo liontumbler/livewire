@@ -3,8 +3,11 @@
 use Livewire\Component;
 use App\Models\Product;
 
+use Livewire\WithPagination;
+
 new class extends Component
 {
+    use WithPagination;
     public function with(): array
     {
         return [
@@ -66,20 +69,23 @@ new class extends Component
                     </td>
 
                     <td class="border p-2">
-                        <a href="{{ route('products.edit', $product->id) }}"
-                           wire:navigate
-                           class="bg-blue-600 text-white px-3 py-1 rounded">
-                            Editar
-                        </a>
 
-                        <button
-                            type="button"
+                        <flux:button
+                            href="{{ route('products.edit', $product->id) }}"
+                            size="sm"
+                            variant="primary"
+                        >
+                            Editar
+                        </flux:button>
+
+                        <flux:button
                             wire:click="eliminar({{ $product->id }})"
-                            wire:confirm="¿Estás seguro de eliminar este producto?"
-                            wire:loading.attr="disabled"
-                            class="bg-red-600 text-white px-3 py-1 rounded">
+                            wire:confirm="¿Está seguro de eliminar este producto?"
+                            size="sm"
+                            variant="danger"
+                        >
                             Eliminar
-                        </button>
+                        </flux:button>
                     </td>
                 </tr>
             @empty
@@ -94,7 +100,7 @@ new class extends Component
 
     {{-- Paginación de 10 registros --}}
     <div class="mt-5">
-        {{ $products->links() }}
+        <flux:pagination :paginator="$products" />
     </div>
 
 </div>
